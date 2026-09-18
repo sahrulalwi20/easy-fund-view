@@ -16,7 +16,8 @@ export function formatDate(iso: string): string {
 }
 
 export function formatMonth(yyyyMm: string): string {
-  const [y, m] = yyyyMm.split("-").map(Number);
+  const y = Number(yyyyMm.slice(0, 4));
+  const m = Number(yyyyMm.slice(5, 7));
   return new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(
     new Date(y, m - 1, 1),
   );
