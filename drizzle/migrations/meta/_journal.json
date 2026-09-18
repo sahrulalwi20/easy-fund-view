@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1789701566315,
+      "tag": "0000_kas_kelas_schema",
+      "breakpoints": true
+    }
+  ]
 }
