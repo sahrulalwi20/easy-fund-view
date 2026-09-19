@@ -94,8 +94,14 @@ function AdminPage() {
     e.preventDefault();
     if (!user) return;
     const amount = Number(form.amount.replace(/[^\d]/g, ""));
-    if (!form.description.trim()) return toast.error("Keterangan wajib diisi.");
-    if (!amount || amount <= 0) return toast.error("Jumlah harus lebih dari 0.");
+    if (!form.description.trim()) {
+      toast.error("Keterangan wajib diisi.");
+      return;
+    }
+    if (!amount || amount <= 0) {
+      toast.error("Jumlah harus lebih dari 0.");
+      return;
+    }
 
     setSaving(true);
     try {
@@ -105,7 +111,7 @@ function AdminPage() {
         const ext = form.file.name.split(".").pop()?.toLowerCase() ?? "jpg";
         const path = `${form.date.slice(0, 7)}/${crypto.randomUUID()}.${ext}`;
         const { error: upErr } = await supabase.storage.from("receipts").upload(path, form.file, {
-          contentType: form.file.type || undefined,
+          contentType: form.file.type || "application/octet-stream",
         });
         if (upErr) throw new Error(`Gagal mengunggah nota: ${upErr.message}`);
         receiptPath = path;
@@ -145,7 +151,10 @@ function AdminPage() {
 
   async function handleDelete(t: Transaction) {
     const { error } = await supabase.from("transactions").delete().eq("id", t.id);
-    if (error) return toast.error(`Gagal menghapus: ${error.message}`);
+    if (error) {
+      toast.error(`Gagal menghapus: ${error.message}`);
+      return;
+    }
     if (t.receipt_path) await supabase.storage.from("receipts").remove([t.receipt_path]);
     toast.success("Transaksi dihapus.");
     if (form.id === t.id) setForm(emptyForm());
