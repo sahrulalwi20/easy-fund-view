@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Wallet } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AppHeader } from "@/components/AppHeader";
@@ -40,6 +40,8 @@ function Dashboard() {
   const { data: transactions } = useSuspenseQuery(transactionsQueryOptions);
   const [month, setMonth] = useState("all");
   const [type, setType] = useState("all");
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const totals = useMemo(() => {
     let income = 0;
@@ -128,6 +130,7 @@ function Dashboard() {
               <CardTitle className="font-display text-lg">Pemasukan vs Pengeluaran per Bulan</CardTitle>
             </CardHeader>
             <CardContent className="h-64 pl-0">
+              {mounted && (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} barGap={4}>
                   <CartesianGrid vertical={false} stroke="var(--border)" />
@@ -148,6 +151,7 @@ function Dashboard() {
                   <Bar dataKey="Pengeluaran" fill="var(--expense)" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
+              )}
             </CardContent>
           </Card>
         )}
