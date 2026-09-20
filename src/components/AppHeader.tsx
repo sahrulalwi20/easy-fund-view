@@ -27,7 +27,7 @@ export function AppHeader() {
             <PiggyBank className="size-5" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-lg font-semibold">Kas Kelas</span>
+            <span className="block font-display text-lg font-semibold">Kas Kelas 5B</span>
             <span className="block text-xs text-muted-foreground">Laporan keuangan terbuka</span>
           </span>
         </Link>

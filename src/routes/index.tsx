@@ -95,10 +95,9 @@ function Dashboard() {
       <AppHeader />
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
         <section className="mb-6">
-          <h1 className="text-2xl font-semibold sm:text-3xl">Laporan Kas Kelas</h1>
+          <h1 className="text-2xl font-semibold sm:text-3xl">Laporan Kas Kelas 5B</h1>
           <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-            Semua pemasukan dan pengeluaran tercatat terbuka. Klik <b>Lihat Nota</b> untuk
-            melihat bukti transaksi.
+            Laporan Kas untuk kelas 5B, Pencatatan Pemasukan dan Pengeluaran
           </p>
         </section>
 
