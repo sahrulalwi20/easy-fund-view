@@ -149,6 +149,7 @@ function Dashboard() {
                   <Bar dataKey="Pengeluaran" fill="var(--expense)" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
+              )}
             </CardContent>
           </Card>
         )}
