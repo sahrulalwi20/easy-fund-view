@@ -40,6 +40,8 @@ function Dashboard() {
   const { data: transactions } = useSuspenseQuery(transactionsQueryOptions);
   const [month, setMonth] = useState("all");
   const [type, setType] = useState("all");
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const totals = useMemo(() => {
     let income = 0;
