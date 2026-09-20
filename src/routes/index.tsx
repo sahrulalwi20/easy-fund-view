@@ -128,6 +128,7 @@ function Dashboard() {
               <CardTitle className="font-display text-lg">Pemasukan vs Pengeluaran per Bulan</CardTitle>
             </CardHeader>
             <CardContent className="h-64 pl-0">
+              {mounted && (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} barGap={4}>
                   <CartesianGrid vertical={false} stroke="var(--border)" />
